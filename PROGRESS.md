@@ -11,7 +11,7 @@
 - `app/page.tsx` (landing): hero con métricas, 6 categorías de catálogo,
   3 pasos de "cómo funciona" y banda CTA. Sin precios; 4 CTA a `/kits`.
 - `data/kits.ts`: tipos `Kit` y `ComparisonRow`, los 3 kits (Esencial 749,
-  Avanzado 1899 recomendado, Taller 3499 MXN) y 10 filas de comparativa.
+  Avanzado 1199 recomendado, Taller 3499 MXN) y 10 filas de comparativa.
 - `app/kits/page.tsx`: tarjetas de kit + tabla comparativa, calcadas en
   estructura de `PricingSection.tsx` de CronosMD.
 - `npx tsc --noEmit` y `npm run build` limpios (6 páginas estáticas).
@@ -44,3 +44,16 @@
 - Sección "Qué puedes armar con las piezas impresas" en `/kits`, entre las
   tarjetas y la comparativa.
 - `npm run build` limpio.
+
+## 2026-08-19 · Contacto por WhatsApp
+
+- `lib/contact.ts`: número (+52 771 221 2141), helper `whatsappLink()` que
+  arma enlaces `wa.me` con el texto codificado, y los mensajes precargados.
+- `components/WhatsAppIcon.tsx`: glifo SVG que hereda `currentColor`.
+- `app/contacto/page.tsx`: tarjetas de WhatsApp / horario / envíos y una fila
+  con los tres kits, cada uno con su mensaje ya escrito.
+- Botón "Comprar este kit" de `/kits` ahora abre WhatsApp con
+  "Hola, me interesa el <Kit> de Arduino. ¿Me pasas informes?".
+- Enlace a WhatsApp también en la banda CTA de la landing; `/contacto` en la
+  nav y el número en el footer.
+- `npm run build` limpio; enlaces verificados en el HTML generado.

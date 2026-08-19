@@ -31,7 +31,7 @@ y la decisión de compra, y hace que subir de nivel no sea pagar dos veces.
 
 ## 2026-08-19 · Precios y contenidos son propuesta
 
-No se dieron precios reales. Los importes (749 / 1899 / 3499 MXN) y el contenido
+No se dieron precios reales. Los importes (749 / 1199 / 3499 MXN) y el contenido
 de cada caja son una propuesta plausible para el mercado mexicano, marcada como
 pendiente en STATUS.md. Cambiarlos es editar `data/kits.ts` y nada más.
 
@@ -69,3 +69,22 @@ los kits reales, la foto propia sustituye la ilustración cambiando un campo en
 Los modelos CC BY-NC prohíben uso comercial y por tanto no pueden ir en un kit
 que se vende. Antes de imprimir cualquier pieza para venta hay que abrir su
 ficha y leer la licencia a mano; queda documentado en `docs/modelos-3d.md`.
+
+## 2026-08-19 · `wa.me` en vez de `whatsapp://` o la API de negocios
+
+El enlace clásico `https://wa.me/<numero>?text=<mensaje>` abre la app en móvil y
+WhatsApp Web en escritorio con el mismo href. `whatsapp://` no resuelve en
+desktop y `api.whatsapp.com` redirige a `wa.me` de todos modos. El número va sin
+`+`, sin espacios y con lada 52, que es el formato que exige `wa.me`.
+
+## 2026-08-19 · El número vive en `lib/contact.ts`
+
+Un solo módulo alimenta la nav, el footer, la página de contacto y los tres
+botones de compra. Un número de contacto repetido a mano en seis lugares se
+queda viejo en cinco.
+
+## 2026-08-19 · WhatsApp sustituye al carrito, no lo pospone en silencio
+
+La página de contacto dice explícitamente que no hay carrito todavía. Un botón
+"Comprar" que abre un chat sin avisar se lee como error del sitio; decirlo de
+frente convierte la limitación en trato directo.

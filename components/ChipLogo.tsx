@@ -12,7 +12,12 @@ export default function ChipLogo({ size = 28 }: { size?: number }) {
       aria-label="Athenus"
     >
       {/* Patitas del encapsulado, tres por lado. */}
-      <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.75">
+      <g
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.75"
+      >
         <path d="M11 2v3M16 2v3M21 2v3M11 27v3M16 27v3M21 27v3" />
         <path d="M2 11h3M2 16h3M2 21h3M27 11h3M27 16h3M27 21h3" />
       </g>

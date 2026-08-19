@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ChipLogo from "@/components/ChipLogo";
+import { WHATSAPP_DISPLAY } from "@/lib/contact";
 
 export default function Footer() {
   return (
@@ -10,7 +11,7 @@ export default function Footer() {
           Athenus
         </Link>
         <p>Componentes electrónicos y kits de desarrollo · México</p>
-        <Link href="/kits">Ver kits y precios</Link>
+        <Link href="/contacto">Contacto · {WHATSAPP_DISPLAY}</Link>
       </div>
     </footer>
   );

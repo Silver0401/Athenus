@@ -66,7 +66,12 @@ export default function HeroChip() {
         </g>
 
         {/* Patitas del encapsulado */}
-        <g stroke="#9db9bd" strokeWidth="4.5" strokeLinecap="round" opacity="0.55">
+        <g
+          stroke="#9db9bd"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          opacity="0.55"
+        >
           <path d="M126 104v-14M148 104v-14M172 104v-14M194 104v-14" />
           <path d="M126 216v14M148 216v14M172 216v14M194 216v14" />
           <path d="M104 126h-14M104 148h-14M104 172h-14M104 194h-14" />
@@ -122,10 +127,34 @@ export default function HeroChip() {
 
         {/* LEDs de la placa, parpadeando desfasados */}
         <g className="chip-leds">
-          <circle cx="44" cy="44" r="6" fill="#00c2ca" style={{ animationDelay: "0s" }} />
-          <circle cx="276" cy="44" r="6" fill="#7fe3e7" style={{ animationDelay: "0.6s" }} />
-          <circle cx="44" cy="276" r="6" fill="#7fe3e7" style={{ animationDelay: "1.2s" }} />
-          <circle cx="276" cy="276" r="6" fill="#00c2ca" style={{ animationDelay: "1.8s" }} />
+          <circle
+            cx="44"
+            cy="44"
+            r="6"
+            fill="#00c2ca"
+            style={{ animationDelay: "0s" }}
+          />
+          <circle
+            cx="276"
+            cy="44"
+            r="6"
+            fill="#7fe3e7"
+            style={{ animationDelay: "0.6s" }}
+          />
+          <circle
+            cx="44"
+            cy="276"
+            r="6"
+            fill="#7fe3e7"
+            style={{ animationDelay: "1.2s" }}
+          />
+          <circle
+            cx="276"
+            cy="276"
+            r="6"
+            fill="#00c2ca"
+            style={{ animationDelay: "1.8s" }}
+          />
         </g>
       </svg>
     </div>

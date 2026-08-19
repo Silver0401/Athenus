@@ -1,5 +1,7 @@
 import Link from "next/link";
 import HeroChip from "@/components/HeroChip";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { GENERAL_MESSAGE, whatsappLink } from "@/lib/contact";
 
 /** Categorías del catálogo. Puramente informativas: la landing no vende, todos
  *  los CTA empujan a /kits, que es donde vive el precio. */
@@ -156,6 +158,15 @@ export default function Landing() {
             <Link href="/kits" className="btn btn-primary">
               Ver kits y precios
             </Link>
+            <a
+              className="btn"
+              href={whatsappLink(GENERAL_MESSAGE)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <WhatsAppIcon />
+              Pedir por WhatsApp
+            </a>
           </div>
         </div>
       </section>

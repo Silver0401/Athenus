@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { KIT_COMPARISON, KITS } from "@/data/kits";
 import { ROBOT_BUILDS } from "@/data/robots";
 import RobotArt from "@/components/RobotArt";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { kitMessage, whatsappLink } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Kits y precios · Athenus",
@@ -72,12 +73,18 @@ export default function KitsPage() {
                   <li key={note}>{note}</li>
                 ))}
               </ul>
-              <Link
-                href="/kits"
+              {/* Sin carrito todavía: el pedido se cierra por WhatsApp con el
+                  kit ya escrito en el mensaje. `target="_blank"` para no perder
+                  la página de precios al saltar a la app. */}
+              <a
+                href={whatsappLink(kitMessage(kit.name))}
+                target="_blank"
+                rel="noreferrer"
                 className={kit.recommended ? "btn btn-primary" : "btn"}
               >
+                <WhatsAppIcon />
                 {kit.ctaLabel ?? "Comprar este kit"}
-              </Link>
+              </a>
             </article>
           ))}
         </div>

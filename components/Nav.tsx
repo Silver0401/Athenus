@@ -13,6 +13,7 @@ export default function Nav() {
           <Link href="/#catalogo">Catálogo</Link>
           <Link href="/#como-funciona">Cómo funciona</Link>
           <Link href="/kits">Kits y precios</Link>
+          <Link href="/contacto">Contacto</Link>
           <Link href="/kits" className="btn btn-primary">
             Comprar
           </Link>
