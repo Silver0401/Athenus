@@ -54,3 +54,18 @@ Se apaga entero bajo `prefers-reduced-motion`.
 Donde el kit 2 duplica al 1, la tabla muestra el número (1 → 2, 40 → 80) en vez
 de "Incluido". El valor del kit 2 es precisamente que viene doble; ocultarlo
 detrás de un "Incluido" borra el argumento de venta.
+
+## 2026-08-19 · Ilustraciones propias, no renders de Thingiverse
+
+La sección de robots usa SVG dibujados aquí. La licencia Creative Commons de un
+modelo cubre el STL; la fotografía del autor no siempre entra, y este es un
+sitio comercial. Enlazar en caliente imágenes de Thingiverse o Printables desde
+`/kits` es riesgo legal y de disponibilidad a cambio de nada. Cuando se impriman
+los kits reales, la foto propia sustituye la ilustración cambiando un campo en
+`data/robots.ts`.
+
+## 2026-08-19 · Sólo modelos CC BY, CC BY-SA o CC0
+
+Los modelos CC BY-NC prohíben uso comercial y por tanto no pueden ir en un kit
+que se vende. Antes de imprimir cualquier pieza para venta hay que abrir su
+ficha y leer la licencia a mano; queda documentado en `docs/modelos-3d.md`.

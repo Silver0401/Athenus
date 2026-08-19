@@ -31,3 +31,16 @@
   anillo RGB, joystick y keypad; el 3 agrega piezas impresas en 3D).
   Comparativa reescrita a 16 filas con esas cantidades.
 - `npm run build` limpio.
+
+## 2026-08-19 · Sección de robots del Kit Taller
+
+- `docs/modelos-3d.md`: lista de modelos 3D libres candidatos (brazos SG90,
+  torretas pan-tilt, soportes de stepper 28BYJ-48) con buscadores y la regla
+  de licencias. Las licencias **no** se pudieron verificar: Thingiverse y
+  Printables devuelven 403 a peticiones automatizadas.
+- `data/robots.ts` + `components/RobotArt.tsx`: cuatro armados (brazo,
+  torreta, rover, estación con stepper) con ilustración SVG propia, los
+  componentes que usa cada uno y enlace al modelo de referencia.
+- Sección "Qué puedes armar con las piezas impresas" en `/kits`, entre las
+  tarjetas y la comparativa.
+- `npm run build` limpio.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KIT_COMPARISON, KITS } from "@/data/kits";
+import { ROBOT_BUILDS } from "@/data/robots";
+import RobotArt from "@/components/RobotArt";
 
 export const metadata: Metadata = {
   title: "Kits y precios · Athenus",
@@ -78,6 +80,40 @@ export default function KitsPage() {
               </Link>
             </article>
           ))}
+        </div>
+
+        <div className="robots">
+          <div className="robots-head">
+            <p className="tag">Kit Taller</p>
+            <h3>Qué puedes armar con las piezas impresas</h3>
+            <p>
+              Las piezas del Kit Taller salen de modelos de impresión 3D libres.
+              Cada armado usa los mismos componentes que ya trae la caja: no hay
+              que comprar nada aparte.
+            </p>
+          </div>
+          <div className="robot-cards">
+            {ROBOT_BUILDS.map((robot) => (
+              <article className="robot-card" key={robot.id}>
+                <RobotArt art={robot.art} />
+                <h4>{robot.name}</h4>
+                <p>{robot.summary}</p>
+                <div className="robot-uses">
+                  {robot.uses.map((use) => (
+                    <span key={use}>{use}</span>
+                  ))}
+                </div>
+                <a
+                  className="robot-ref"
+                  href={robot.reference.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Modelo de referencia: {robot.reference.label} ↗
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
 
         <div className="comparison">

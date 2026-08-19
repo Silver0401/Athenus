@@ -638,3 +638,88 @@ ul {
     opacity: 0.5;
   }
 }
+
+/* ---------- Robots del Kit Taller ---------- */
+.robots {
+  margin-top: 5rem;
+}
+
+.robots-head h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.robot-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.robot-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  transition:
+    transform 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+
+.robot-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-hi);
+}
+
+.robot-card:hover .robot-art {
+  color: var(--arduino-hi);
+}
+
+.robot-art {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(0, 194, 202, 0.06);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  transition: color 200ms var(--ease);
+}
+
+.robot-card h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.robot-card p {
+  font-size: 0.9rem;
+}
+
+.robot-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.robot-uses span {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  color: var(--text-3);
+}
+
+.robot-ref {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--arduino-hi);
+}
+
+.robot-ref:hover {
+  text-decoration: underline;
+}
