@@ -1,33 +1,47 @@
+/* Sistema de diseño de Athenus.
+   El acento es el teal de Arduino (#00979D) y su versión oscura (#005C5F),
+   que es de donde salen todos los degradados y estados de la interfaz. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --arduino: #00979d;
+  --arduino-hi: #00c2ca;
+  --arduino-deep: #005c5f;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  --bg: #06171a;
+  --bg-2: #0b2226;
+  --surface: #0e2b30;
+  --line: rgba(0, 194, 202, 0.16);
+  --line-hi: rgba(0, 194, 202, 0.42);
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  --text: #eaf7f8;
+  --text-2: #9db9bd;
+  --text-3: #6b8a8e;
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --wrap: 1160px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html,
+body {
   margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Halo teal fijo detrás de todo el sitio: da profundidad sin costar imágenes. */
+  background-image:
+    radial-gradient(70rem 40rem at 78% -10%, rgba(0, 151, 157, 0.28), transparent 60%),
+    radial-gradient(50rem 34rem at -10% 12%, rgba(0, 92, 95, 0.36), transparent 62%);
+  background-attachment: fixed;
 }
 
 a {
@@ -35,8 +49,450 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrap {
+  width: min(100% - 3rem, var(--wrap));
+  margin-inline: auto;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--arduino-hi);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid var(--line-hi);
+  color: var(--text);
+  transition:
+    transform 160ms var(--ease),
+    background 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--arduino-hi);
+  background: rgba(0, 194, 202, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--arduino-hi), var(--arduino-deep));
+  border-color: transparent;
+  color: #02191b;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--arduino-hi), var(--arduino));
+  color: #02191b;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  background: rgba(6, 23, 26, 0.72);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--arduino-hi), var(--arduino-deep));
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .nav-links a:not(.btn) {
+    display: none;
   }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 7rem 0 5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  max-width: 15ch;
+}
+
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(120deg, var(--arduino-hi), #7fe3e7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin-top: 1.5rem;
+  max-width: 52ch;
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hero-stats span {
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+/* ---------- Secciones ---------- */
+.section {
+  padding: 5.5rem 0;
+}
+
+.section h2 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  max-width: 20ch;
+}
+
+.section > .wrap > p {
+  margin-top: 1rem;
+  max-width: 58ch;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.card {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  transition:
+    transform 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-hi);
+}
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(0, 194, 202, 0.12);
+  border: 1px solid var(--line-hi);
+  display: grid;
+  place-items: center;
+  color: var(--arduino-hi);
+  margin-bottom: 1.1rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.55rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+}
+
+/* ---------- Banda CTA ---------- */
+.cta {
+  margin: 2rem auto 6rem;
+  padding: 3.5rem 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-hi);
+  background: linear-gradient(135deg, rgba(0, 151, 157, 0.22), rgba(0, 92, 95, 0.1));
+  text-align: center;
+}
+
+.cta h2 {
+  margin-inline: auto;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.cta p {
+  margin: 1rem auto 0;
+  max-width: 48ch;
+}
+
+.cta .hero-actions {
+  justify-content: center;
+}
+
+/* ---------- Kits ---------- */
+.kits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+.kit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+}
+
+/* El kit recomendado se separa por borde y halo, no por tamaño: así las tres
+   columnas siguen alineadas y la comparación se lee de corrido. */
+.kit[data-recommended="true"] {
+  border-color: var(--arduino-hi);
+  box-shadow: 0 0 0 1px rgba(0, 194, 202, 0.25), 0 24px 60px -30px rgba(0, 194, 202, 0.6);
+}
+
+.kit-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 1.75rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #02191b;
+  background: var(--arduino-hi);
+}
+
+.kit-index {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.kit h3 {
+  font-size: 1.35rem;
+}
+
+.kit-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.kit-amount sup {
+  font-size: 1.1rem;
+  top: -0.6em;
+}
+
+.kit-amount small {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-3);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.kit-rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.kit-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--text-2);
+  margin-bottom: 0.55rem;
+}
+
+.kit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--arduino-hi);
+}
+
+.kit-notes li {
+  font-size: 0.82rem;
+  color: var(--text-3);
+  margin-bottom: 0.35rem;
+}
+
+.kit .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+
+/* ---------- Comparativa ---------- */
+.comparison {
+  margin-top: 5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.comparison-head {
+  padding: 2rem 1.75rem 1.25rem;
+}
+
+.comparison-head h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.comparison-scroll {
+  overflow-x: auto;
+}
+
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.9rem;
+}
+
+.comparison th,
+.comparison td {
+  padding: 0.9rem 1.1rem;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.comparison thead th {
+  color: var(--text);
+  font-weight: 600;
+  border-top: none;
+  background: rgba(0, 194, 202, 0.06);
+}
+
+.comparison tbody th {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.comparison td {
+  color: var(--text);
+}
+
+.comparison td[data-included="false"] {
+  color: var(--text-3);
+}
+
+.comparison-price td,
+.comparison-price th {
+  font-weight: 600;
+  background: rgba(0, 194, 202, 0.06);
+}
+
+.caption {
+  padding: 1.25rem 1.75rem 1.75rem;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-3);
 }

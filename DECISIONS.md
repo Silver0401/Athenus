@@ -1,0 +1,43 @@
+# Athenus — Decisiones
+
+## 2026-08-19 · Precios fuera de la landing
+
+La landing no muestra ni un importe: sólo CTA a `/kits`. Es requisito explícito
+del proyecto. Ventaja lateral: cambiar precios toca una sola página.
+
+## 2026-08-19 · `data/kits.ts` como fuente única
+
+Las tarjetas y la tabla comparativa se renderizan del mismo arreglo `KITS`. Se
+evita el bug clásico de actualizar el precio en la tarjeta y olvidarlo en la
+tabla. `KIT_COMPARISON.values` va posicionalmente en el orden de `KITS`.
+
+## 2026-08-19 · Estructura tomada de CronosMD
+
+`app/kits/page.tsx` reusa el patrón de `PricingSection.tsx` de CronosMD:
+tarjetas con índice/tier, `data-recommended`, listilla de contenido, tabla con
+`data-included` y fila final de precio. Se conservó el escape hatch
+`priceLabel` (kit sin importe público) aunque hoy los tres kits tengan precio,
+porque un kit "a cotizar" para escuelas es probable.
+
+## 2026-08-19 · CSS plano, sin Tailwind ni Stylus
+
+Proyecto chico y de una sola paleta. Variables CSS en `:root` bastan y no
+agregan paso de build. Si el catálogo crece se reevalúa.
+
+## 2026-08-19 · Kits acumulativos
+
+Cada kit incluye al anterior ("Todo el Kit Esencial"). Simplifica la comparativa
+y la decisión de compra, y hace que subir de nivel no sea pagar dos veces.
+
+## 2026-08-19 · Precios y contenidos son propuesta
+
+No se dieron precios reales. Los importes (749 / 1899 / 3499 MXN) y el contenido
+de cada caja son una propuesta plausible para el mercado mexicano, marcada como
+pendiente en STATUS.md. Cambiarlos es editar `data/kits.ts` y nada más.
+
+## 2026-08-19 · Implementado por Claude, no por Codex
+
+La política de The HUB delega implementación al plugin Codex. Aquí implementó
+Claude directo por instrucción del usuario en esta sesión (los workers de
+OpenCode quedaron sin capacidad disponible), tal como permite la excepción
+documentada en CLAUDE.md.
