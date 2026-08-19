@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroChip from "@/components/HeroChip";
 
 /** Categorías del catálogo. Puramente informativas: la landing no vende, todos
  *  los CTA empujan a /kits, que es donde vive el precio. */
@@ -57,42 +58,45 @@ export default function Landing() {
   return (
     <>
       <section className="hero">
-        <div className="wrap">
-          <p className="tag">Componentes electrónicos · México</p>
-          <h1>
-            Todo lo que tu <em>proyecto</em> necesita, en una sola caja.
-          </h1>
-          <p>
-            Athenus vende componentes electrónicos y kits armados para
-            estudiantes, makers y talleres. Placas compatibles con Arduino,
-            sensores probados y las piezas que nadie tiene en existencia.
-          </p>
-          <div className="hero-actions">
-            <Link href="/kits" className="btn btn-primary">
-              Ver kits y precios
-            </Link>
-            <Link href="#catalogo" className="btn">
-              Explorar el catálogo
-            </Link>
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="tag">Componentes electrónicos · México</p>
+            <h1>
+              Todo lo que tu <em>proyecto</em> necesita, en una sola caja.
+            </h1>
+            <p>
+              Athenus vende componentes electrónicos y kits armados para
+              estudiantes, makers y talleres. Placas compatibles con Arduino,
+              sensores probados y las piezas que nadie tiene en existencia.
+            </p>
+            <div className="hero-actions">
+              <Link href="/kits" className="btn btn-primary">
+                Ver kits y precios
+              </Link>
+              <Link href="#catalogo" className="btn">
+                Explorar el catálogo
+              </Link>
+            </div>
+            <div className="hero-stats">
+              <div>
+                <strong>3 kits</strong>
+                <span>De lo mínimo al taller completo</span>
+              </div>
+              <div>
+                <strong>+400</strong>
+                <span>Componentes en catálogo</span>
+              </div>
+              <div>
+                <strong>24 h</strong>
+                <span>Envío desde confirmación</span>
+              </div>
+              <div>
+                <strong>6 meses</strong>
+                <span>Garantía en kits mayores</span>
+              </div>
+            </div>
           </div>
-          <div className="hero-stats">
-            <div>
-              <strong>3 kits</strong>
-              <span>De lo mínimo al taller completo</span>
-            </div>
-            <div>
-              <strong>+400</strong>
-              <span>Componentes en catálogo</span>
-            </div>
-            <div>
-              <strong>24 h</strong>
-              <span>Envío desde confirmación</span>
-            </div>
-            <div>
-              <strong>6 meses</strong>
-              <span>Garantía en kits mayores</span>
-            </div>
-          </div>
+          <HeroChip />
         </div>
       </section>
 
@@ -145,8 +149,8 @@ export default function Landing() {
         <div className="cta">
           <h2>¿Listo para armar el tuyo?</h2>
           <p>
-            Los tres kits, lo que trae cada uno y el precio completo están en una
-            sola página. Sin cargos escondidos.
+            Los tres kits, lo que trae cada uno y el precio completo están en
+            una sola página. Sin cargos escondidos.
           </p>
           <div className="hero-actions">
             <Link href="/kits" className="btn btn-primary">

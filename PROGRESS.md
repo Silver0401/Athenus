@@ -15,3 +15,19 @@
 - `app/kits/page.tsx`: tarjetas de kit + tabla comparativa, calcadas en
   estructura de `PricingSection.tsx` de CronosMD.
 - `npx tsc --noEmit` y `npm run build` limpios (6 páginas estáticas).
+
+## 2026-08-19 · Marca, chip animado y contenido real de kits
+
+- `components/ChipLogo.tsx`: logo SVG (chip visto desde arriba con la "A"
+  trazada como pista). Hereda `currentColor`; montado en Nav y Footer.
+- `components/HeroChip.tsx`: placa animada a la derecha del hero. Pulsos que
+  recorren las pistas (`stroke-dashoffset`), anillo que gira, LEDs
+  desfasados, flotación y halo. SVG + CSS, sin JS ni librerías.
+- Hero pasa a dos columnas (`.hero-grid`); bajo 960px el chip sube y el texto
+  queda debajo. Respeta `prefers-reduced-motion`.
+- `data/kits.ts`: contenido real de los tres kits dictado por el usuario
+  (Leonardo, jumpers, protoboard, LEDs, buzzer, potenciómetro, display,
+  botones, servo; el 2 duplica y suma matriz, DHT, stepper, battery clip,
+  anillo RGB, joystick y keypad; el 3 agrega piezas impresas en 3D).
+  Comparativa reescrita a 16 filas con esas cantidades.
+- `npm run build` limpio.

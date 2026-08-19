@@ -1,11 +1,12 @@
 import Link from "next/link";
+import ChipLogo from "@/components/ChipLogo";
 
 export default function Nav() {
   return (
     <header className="nav">
       <div className="wrap nav-inner">
         <Link href="/" className="brand">
-          <span className="brand-mark" aria-hidden />
+          <ChipLogo size={26} />
           Athenus
         </Link>
         <nav className="nav-links">

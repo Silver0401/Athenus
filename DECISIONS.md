@@ -41,3 +41,16 @@ La política de The HUB delega implementación al plugin Codex. Aquí implement�
 Claude directo por instrucción del usuario en esta sesión (los workers de
 OpenCode quedaron sin capacidad disponible), tal como permite la excepción
 documentada en CLAUDE.md.
+
+## 2026-08-19 · Chip del hero en SVG + CSS, no en canvas ni librería
+
+La pieza animada del hero es SVG estático con animaciones CSS. No agrega
+bundle, no necesita `"use client"` y sigue funcionando con JS deshabilitado.
+Un canvas o una librería 3D habrían costado más que el efecto que dan aquí.
+Se apaga entero bajo `prefers-reduced-motion`.
+
+## 2026-08-19 · Cantidades de kit en la comparativa, no "Incluido"
+
+Donde el kit 2 duplica al 1, la tabla muestra el número (1 → 2, 40 → 80) en vez
+de "Incluido". El valor del kit 2 es precisamente que viene doble; ocultarlo
+detrás de un "Incluido" borra el argumento de venta.
